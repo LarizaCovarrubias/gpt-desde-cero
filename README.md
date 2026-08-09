@@ -2,7 +2,7 @@
 
 # 🤖 GPT desde cero
 
-### Implementación educativa y notas de estudio en español para comprender cómo se construye un GPT paso a paso
+### Implementación educativa y notas de estudio para comprender cómo se construye un GPT paso a paso
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
