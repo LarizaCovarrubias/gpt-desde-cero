@@ -4,7 +4,7 @@
 
 ### Implementación educativa y notas de estudio para comprender cómo se construye un GPT paso a paso
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
 ![NLP](https://img.shields.io/badge/NLP-Language%20Models-purple)
@@ -12,28 +12,65 @@
 
 </div>
 
-## Objetivo
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Descripción</h3>
+      <p>
+        Este repositorio reúne notebooks y componentes en Python orientados al estudio práctico de la arquitectura GPT. El contenido combina explicación conceptual, implementación y experimentación con configuraciones pequeñas y reproducibles.
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Objetivo</h3>
+      <p>
+        Construir y analizar un GPT desde sus componentes fundamentales hasta su adaptación a una tarea de clasificación.
+      </p>
+    </td>
+  </tr>
+</table>
+<tr>
 
-El objetivo es comprender el pipeline completo construyéndolo paso a paso:
-
-```text
-texto → tokenización → embeddings → attention → Transformer
-      → GPT → pretraining → classification fine-tuning
-```
 
 ## Contenido
 
-| Notebook | Tema |
-|---|---|
-| 01 | Procesamiento de texto, tokenización y embeddings |
-| 02 | Self-attention, causal attention y multi-head attention |
-| 03 | LayerNorm, GELU, FeedForward, TransformerBlock y GPT |
-| 04 | Loss, pretraining, decoding y checkpoints |
-| 05 | Fine-tuning para clasificación de spam |
+Los notebooks siguen la progresión: **problema → intuición → ejemplo → implementación → shapes → resultado → interpretación**
 
-## Filosofía educativa
+<div align="center">
 
-Los notebooks siguen la progresión problema → intuición → ejemplo → implementación → shapes → resultado → interpretación. Algunas implementaciones se repiten intencionalmente para mantener cada notebook autocontenido y ejecutable con **Restart Kernel → Run All**.
+<table>
+  <thead>
+    <tr>
+      <th>Notebook</th>
+      <th>Tema</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>01</td>
+      <td>Procesamiento de texto, tokenización y embeddings</td>
+    </tr>
+    <tr>
+      <td>02</td>
+      <td>Self-attention, causal attention y multi-head attention</td>
+    </tr>
+    <tr>
+      <td>03</td>
+      <td>LayerNorm, GELU, FeedForward, TransformerBlock y GPT</td>
+    </tr>
+    <tr>
+      <td>04</td>
+      <td>Loss, pretraining, generación de texto y checkpoints</td>
+    </tr>
+    <tr>
+      <td>05</td>
+      <td>Fine-tuning para clasificación de spam</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+Algunas implementaciones se repiten intencionalmente para mantener cada notebook autocontenido y ejecutable con **Restart Kernel → Run All**.
 
 ## Estructura
 
@@ -43,15 +80,14 @@ Los notebooks siguen la progresión problema → intuición → ejemplo → impl
 ├── src/                   # código final reutilizable del modelo
 ├── tests/                 # pruebas para validar funciones y componentes
 ├── data/                  # datos utilizados en los notebooks
-├── ATTRIBUTION.md         # atribución a Sebastian Raschka
-├── environment.yml        # entorno Conda del proyecto
+├── ATTRIBUTION.md         # fuentes y atribución
+├── environment.yml        # entorno Conda
 ├── LICENSE                # licencia del repositorio
-├── pyproject.toml         # configuración y dependencias del proyecto
-├── README.md              # descripción general del repositorio
-└── .gitignore             # archivos que Git no debe subir
+├── pyproject.toml         # configuración y dependencias
+└── README.md              # documentación principal
 ```
 
-La duplicación entre `notebooks/` y `src/` es deliberada: los primeros enseñan la progresión y el segundo ofrece solo los componentes finales reutilizables.
+La duplicación entre `notebooks/` y `src/` es deliberada: los notebooks muestran el proceso de construcción, mientras que `src/` concentra los componentes finales reutilizables.
 
 ## Instalación
 
@@ -72,30 +108,50 @@ python -m pip install -e '.[dev]'
 jupyter lab
 ```
 
-En Windows, la activación equivalente es `.venv\Scripts\activate`.
+En Windows:
+
+```text
+.venv\Scripts\activate
+```
 
 ## Cómo estudiar el repositorio
 
-Se recomienda recorrer 01 → 02 → 03 → 04 → 05. Cada notebook es autocontenido, aunque la secuencia construye un hilo conceptual desde el texto hasta el fine-tuning.
+Se recomienda recorrer los notebooks en orden: **01 → 02 → 03 → 04 → 05**
+
+La secuencia avanza desde la representación del texto hasta el entrenamiento y adaptación del modelo para una tarea de clasificación.
 
 ## Recursos computacionales
 
-Las rutas principales usan configuraciones pequeñas pensadas para demostraciones en CPU. GPT-2 124M queda como opción explícita y desactivada; los resultados de los modelos pequeños ilustran el proceso, no la calidad de un LLM completo.
+Las ejecuciones principales utilizan configuraciones pequeñas pensadas para CPU. GPT-2 124M se mantiene como una opción adicional y desactivada por defecto.
+
+Los modelos reducidos permiten estudiar el funcionamiento del pipeline sin pretender reproducir el rendimiento de un LLM completo.
 
 ## Datos y checkpoints
 
-`data/the-verdict.txt` forma parte de los ejemplos. El notebook 05 puede descargar el SMS Spam Collection y generar sus particiones localmente; consulta [`data/README.md`](data/README.md).
+`data/the-verdict.txt` se utiliza en los ejemplos del proyecto.
 
-El notebook 04 puede crear `checkpoints/gpt_demo_weights.pth`, que el 05 reutiliza cuando existe. Si falta, el 05 utiliza su fallback educativo. Otros artefactos posibles son `gpt_demo_training.pth`, `spam_classifier_demo.pth` y el GPT-2 124M opcional. Ninguno se versiona.
+El notebook 05 puede descargar el **SMS Spam Collection** y generar localmente las particiones necesarias. Consulta `data/README.md` para más información.
+
+El notebook 04 puede generar `checkpoints/gpt_demo_weights.pth`, que el notebook 05 reutiliza cuando está disponible. También pueden crearse archivos como `gpt_demo_training.pth` y `spam_classifier_demo.pth`.
+
+Estos artefactos se generan durante la ejecución y no forman parte del repositorio.
 
 ## Tests
+
+Para ejecutar las pruebas:
 
 ```bash
 pytest -q
 ```
 
-Los tests usan configuraciones pequeñas, CPU y archivos temporales; no descargan modelos ni datasets.
+Los tests utilizan configuraciones pequeñas, CPU y archivos temporales; no requieren descargar modelos ni datasets externos.
 
 ## Atribución
 
-El recorrido se basa en Sebastian Raschka, *Build a Large Language Model (From Scratch)*, Manning, y en [LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch). Este proyecto no es oficial ni afiliado. Consulta [`ATTRIBUTION.md`](ATTRIBUTION.md) para los detalles y la cita bibliográfica.
+El contenido toma como referencia *Build a Large Language Model (From Scratch)* de Sebastian Raschka, publicado por Manning, y el repositorio oficial [LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch).
+
+Este proyecto no es oficial ni está afiliado con Sebastian Raschka o Manning. Consulta [`ATTRIBUTION.md`](ATTRIBUTION.md) para los detalles y la referencia bibliográfica.
+
+## Licencia
+
+El código de este repositorio se distribuye bajo la **Apache License 2.0**. Consulta [`LICENSE`](LICENSE) para conocer los términos completos.
